@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "لحظة وهم - Lahzat Wahm",
+  "short_name": "لحظة وهم",
+  "description": "تطبيق التواصل الاجتماعي لحظة وهم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17131c",
+  "theme_color": "#17131c",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
