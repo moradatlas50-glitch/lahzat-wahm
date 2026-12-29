@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,145 +9,97 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#17131c;
- color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;
- padding:25px 12px;
- background:linear-gradient(135deg,#251b20,#60402d);
- border-bottom:1px solid #c69a51;
-}
-.logo-img{
- width:110px;
- height:110px;
- object-fit:contain;
- display:block;
- margin:0 auto 8px;
- border-radius:14px;
- }
+body{margin:0;background:#17131c;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px;background:linear-gradient(135deg,#251b20,#60402d);border-bottom:1px solid #c69a51}
+.logo{width:105px;height:105px;object-fit:contain;border-radius:14px}
 .subtitle{color:#d6b98b;font-size:13px;margin-top:8px}
-nav{
- display:flex;
- justify-content:space-around;
- background:#211c25;
- padding:13px 3px;
- position:sticky;
- top:0;
- z-index:5;
-}
-nav button{
- background:none;
- border:0;
- color:#d9c7a5;
- font-size:12px;
-}
+main{max-width:600px;margin:auto;padding:16px}
+h2{color:#e9bd68}
+.card{background:#29232d;border:1px solid #51404a;border-radius:14px;padding:15px;margin:12px 0}
+input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:9px;border:1px solid #94734a;background:#1c1920;color:white;font-size:15px}
+textarea{min-height:85px}
+button{cursor:pointer}
+.action{width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(90deg,#b98742,#edcf8b);color:#201711;font-weight:bold;margin-top:9px}
+.secondary{background:#51404a;color:white}
+nav{display:flex;justify-content:space-around;background:#211c25;padding:13px 2px;position:sticky;top:0;z-index:5}
+nav button{background:none;border:0;color:#d9c7a5;font-size:12px}
 nav button.active{color:#e9bd68}
-main{padding:18px;max-width:600px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-h2{color:#e9bd68}
-.card{
- background:#29232d;
- border:1px solid #51404a;
- border-radius:14px;
- padding:15px;
- margin:12px 0;
-}
-input{
- width:100%;
- padding:14px;
- margin:8px 0;
- border-radius:9px;
- border:1px solid #94734a;
- background:#1c1920;
- color:white;
-}
-.action{
- width:100%;
- padding:14px;
- border:0;
- border-radius:10px;
- background:linear-gradient(90deg,#b98742,#edcf8b);
- color:#201711;
- font-weight:bold;
- margin-top:10px;
-}
-.avatar{
- width:48px;height:48px;
- border-radius:50%;
- background:#60452e;
- display:inline-flex;
- align-items:center;
- justify-content:center;
- color:#f3d394;
- font-size:22px;
-}
-.chat{display:flex;align-items:center;gap:12px}
-.small{color:#b5a7a0;font-size:12px}
+.small{font-size:12px;color:#b5a7a0}
+.hidden{display:none!important}
+.avatar{width:45px;height:45px;border-radius:50%;background:#60452e;display:inline-flex;align-items:center;justify-content:center;color:#f3d394;font-size:21px}
+.message{padding:10px;background:#443541;border-radius:10px;margin:8px 0}
+.mine{background:#665039}
+#messages{max-height:350px;overflow:auto}
 </style>
 </head>
-
 <body>
 
 <header>
- <img class="logo-img" src="IMG-20261228-WA0074.webp" alt="لحظة وهم">
- <div class="subtitle">LAHZAT WAHM · SOCIAL WORLD</div>
+<img class="logo" src="IMG-20261228-WA0074.webp" alt="لحظة وهم">
+<div class="subtitle">LAHZAT WAHM · SOCIAL WORLD</div>
 </header>
 
-<nav>
-<button class="active" onclick="show('home',this)">الرئيسية</button>
-<button onclick="show('chats',this)">المحادثات</button>
-<button onclick="show('moments',this)">Moments</button>
-<button onclick="show('calls',this)">المكالمات</button>
-<button onclick="show('profile',this)">حسابي</button>
-</nav>
-
 <main>
+
+<section id="auth">
+<div class="card">
+<h2>مرحبا بك في لحظة وهم ✨</h2>
+<p class="small">أنشئ حسابك وابدأ رحلتك معنا</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button class="action" onclick="register()">إنشاء حساب جديد</button>
+<button class="action secondary" onclick="login()">تسجيل الدخول</button>
+<p id="authStatus" class="small"></p>
+</div>
+</section>
+
+<section id="app" class="hidden">
+
+<nav>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('moments',this)">Moments</button>
+<button onclick="showPage('chats',this)">المحادثات</button>
+<button onclick="showPage('profile',this)">حسابي</button>
+</nav>
 
 <section id="home" class="page active">
 <h2>مرحبا بك في لحظة وهم ✨</h2>
 <div class="card">
 <h3>عالمك، لحظاتك، وأصدقاؤك</h3>
-<p>تواصل وشارك أجمل لحظاتك مع من تحب.</p>
+<p>شارك لحظاتك وتواصل مع أصدقائك.</p>
 </div>
 <div class="card">
-<h3>لحظات اليوم</h3>
-<p class="small">مساحتك لمشاركة الصور واللحظات.</p>
+<h3>آخر اللحظات</h3>
+<div id="homePosts">جاري تحميل المنشورات...</div>
 </div>
-</section>
-
-<section id="chats" class="page">
-<h2>المحادثات</h2>
-<input placeholder="ابحث عن محادثة...">
-<div class="card chat">
-<div class="avatar">👤</div>
-<div>لا توجد محادثات بعد
-<div class="small">ابدأ بالتواصل مع أصدقائك</div>
-</div>
-</div>
-<button class="action">محادثة جديدة</button>
 </section>
 
 <section id="moments" class="page">
 <h2>Moments</h2>
 <div class="card">
 <h3>شارك لحظتك</h3>
-<p>صورك وذكرياتك تستحق المشاركة.</p>
-<input type="file" accept="image/*">
-<button class="action">نشر اللحظة</button>
+<textarea id="postText" placeholder="بماذا تفكر اليوم؟"></textarea>
+<button class="action" onclick="publishPost()">نشر اللحظة</button>
+<p id="postStatus" class="small"></p>
 </div>
+<div id="posts"></div>
 </section>
 
-<section id="calls" class="page">
-<h2>المكالمات</h2>
+<section id="chats" class="page">
+<h2>المحادثات</h2>
 <div class="card">
-<h3>مكالماتك</h3>
-<p>سجل المكالمات سيظهر هنا.</p>
-<p class="small">المكالمات الصوتية والمرئية تحتاج ربط خدمة اتصال.</p>
+<p class="small">لبدء محادثة، أدخل البريد الإلكتروني لصديقك المسجل في التطبيق.</p>
+<input id="friendEmail" type="email" placeholder="بريد الصديق الإلكتروني">
+<button class="action" onclick="startChat()">بدء محادثة</button>
+<p id="chatStatus" class="small"></p>
+</div>
+<div id="chatArea" class="card hidden">
+<h3 id="chatTitle">المحادثة</h3>
+<div id="messages"></div>
+<input id="messageText" placeholder="اكتب رسالتك...">
+<button class="action" onclick="sendMessage()">إرسال</button>
 </div>
 </section>
 
@@ -154,26 +107,219 @@ input{
 <h2>حسابي الشخصي</h2>
 <div class="card">
 <div class="avatar">👤</div>
-<input placeholder="اسم المستخدم">
-<input placeholder="نبذة عنك">
-<button class="action">حفظ المعلومات</button>
+<p id="myEmail" class="small"></p>
+<input id="displayName" placeholder="اسم المستخدم">
+<textarea id="bio" placeholder="نبذة عنك"></textarea>
+<button class="action" onclick="saveProfile()">حفظ المعلومات</button>
+<button class="action secondary" onclick="logout()">تسجيل الخروج</button>
+<p id="profileStatus" class="small"></p>
 </div>
 </section>
 
+</section>
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
-function show(id,btn){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
- });
+const firebaseConfig = {
+ apiKey: "AIzaSyBJspwFSsiNQXb_pMejZazO1GBhlc_cwnw",
+ authDomain: "lahzat-wahm.firebaseapp.com",
+ projectId: "lahzat-wahm",
+ storageBucket: "lahzat-wahm.firebasestorage.app",
+ messagingSenderId: "382297351251",
+ appId: "1:382297351251:web:da52d4c26314a7a400d2a6"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+let currentUser = null;
+let currentChat = null;
+let messageListener = null;
+
+function status(id,msg){
+ document.getElementById(id).textContent=msg;
+}
+
+function register(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ if(!email || password.length<6){
+  status('authStatus','أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.');
+  return;
+ }
+ auth.createUserWithEmailAndPassword(email,password)
+ .then(async result=>{
+  await db.collection('users').doc(result.user.uid).set({
+   email:email,
+   name:email.split('@')[0],
+   bio:'',
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ })
+ .catch(e=>status('authStatus',errorMessage(e)));
+}
+
+function login(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ auth.signInWithEmailAndPassword(email,password)
+ .catch(e=>status('authStatus',errorMessage(e)));
+}
+
+function errorMessage(e){
+ const errors={
+  'auth/email-already-in-use':'هذا البريد مسجل من قبل.',
+  'auth/invalid-email':'البريد الإلكتروني غير صحيح.',
+  'auth/weak-password':'كلمة المرور ضعيفة.',
+  'auth/user-not-found':'الحساب غير موجود.',
+  'auth/wrong-password':'كلمة المرور غير صحيحة.',
+  'auth/invalid-credential':'بيانات الدخول غير صحيحة.'
+ };
+ return errors[e.code] || 'وقع خطأ: '+e.message;
+}
+
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(user){
+  document.getElementById('auth').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('myEmail').textContent=user.email;
+  await loadProfile();
+  loadPosts();
+ }else{
+  document.getElementById('auth').classList.remove('hidden');
+  document.getElementById('app').classList.add('hidden');
+  if(messageListener)messageListener();
+ }
+});
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>{
-  b.classList.remove('active');
- });
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
 }
-</script>
 
+async function loadProfile(){
+ const doc=await db.collection('users').doc(currentUser.uid).get();
+ if(doc.exists){
+  const d=doc.data();
+  document.getElementById('displayName').value=d.name||'';
+  document.getElementById('bio').value=d.bio||'';
+ }
+}
+
+async function saveProfile(){
+ try{
+  await db.collection('users').doc(currentUser.uid).set({
+   name:document.getElementById('displayName').value.trim(),
+   bio:document.getElementById('bio').value.trim(),
+   email:currentUser.email
+  },{merge:true});
+  status('profileStatus','تم حفظ معلوماتك بنجاح ❤️');
+ }catch(e){status('profileStatus',e.message);}
+}
+
+async function publishPost(){
+ const content=document.getElementById('postText').value.trim();
+ if(!content)return status('postStatus','اكتب شيئاً أولاً.');
+ try{
+  const user=await db.collection('users').doc(currentUser.uid).get();
+  await db.collection('posts').add({
+   text:content,
+   uid:currentUser.uid,
+   name:user.exists?user.data().name:currentUser.email,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById('postText').value='';
+  status('postStatus','تم نشر لحظتك ❤️');
+  loadPosts();
+ }catch(e){status('postStatus',e.message);}
+}
+
+async function loadPosts(){
+ try{
+  const snap=await db.collection('posts').orderBy('createdAt','desc').limit(30).get();
+  let html='';
+  snap.forEach(doc=>{
+   const p=doc.data();
+   html+=`<div class="card"><b>${escapeHTML(p.name||'مستخدم')}</b><p>${escapeHTML(p.text||'')}</p><div class="small">لحظة وهم</div></div>`;
+  });
+  if(!html)html='<div class="card">لا توجد لحظات منشورة بعد.</div>';
+  document.getElementById('posts').innerHTML=html;
+  document.getElementById('homePosts').innerHTML=html;
+ }catch(e){
+  document.getElementById('posts').textContent='تعذر تحميل المنشورات.';
+ }
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+async function startChat(){
+ const email=document.getElementById('friendEmail').value.trim().toLowerCase();
+ if(!email)return status('chatStatus','أدخل البريد الإلكتروني.');
+ if(email===currentUser.email.toLowerCase())return status('chatStatus','لا يمكنك بدء محادثة مع نفسك.');
+ try{
+  const snap=await db.collection('users').where('email','==',email).limit(1).get();
+  if(snap.empty)return status('chatStatus','لم نعثر على هذا المستخدم.');
+  const friend=snap.docs[0];
+  const ids=[currentUser.uid,friend.id].sort();
+  currentChat=ids.join('_');
+  await db.collection('chats').doc(currentChat).set({
+   members:ids,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+  document.getElementById('chatTitle').textContent='محادثة مع '+(friend.data().name||email);
+  document.getElementById('chatArea').classList.remove('hidden');
+  status('chatStatus','تم فتح المحادثة.');
+  listenMessages();
+ }catch(e){status('chatStatus',e.message);}
+}
+
+function listenMessages(){
+ if(messageListener)messageListener();
+ messageListener=db.collection('chats').doc(currentChat)
+ .collection('messages').orderBy('createdAt','asc').onSnapshot(snap=>{
+  let html='';
+  snap.forEach(doc=>{
+   const m=doc.data();
+   html+=`<div class="message ${m.uid===currentUser.uid?'mine':''}">${escapeHTML(m.text||'')}</div>`;
+  });
+  const box=document.getElementById('messages');
+  box.innerHTML=html||'<p class="small">ابدأ المحادثة برسالة.</p>';
+  box.scrollTop=box.scrollHeight;
+ },e=>{
+  document.getElementById('messages').textContent='تعذر تحميل الرسائل.';
+ });
+}
+
+async function sendMessage(){
+ const input=document.getElementById('messageText');
+ const text=input.value.trim();
+ if(!text||!currentChat)return;
+ try{
+  await db.collection('chats').doc(currentChat).collection('messages').add({
+   text:text,
+   uid:currentUser.uid,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  input.value='';
+ }catch(e){alert('تعذر إرسال الرسالة: '+e.message);}
+}
+
+function logout(){
+ if(messageListener)messageListener();
+ auth.signOut();
+}
+</script>
 </body>
 </html>
